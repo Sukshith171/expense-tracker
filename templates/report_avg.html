@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Per-User Average Monthly Expense</h2>
+<table class="table table-striped">
+  <thead><tr><th>User</th><th class="text-end">Average / month</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r['user_name'] }}</td><td class="text-end">₹{{ '{:,.2f}'.format(r['average_monthly']) }}</td></tr>
+    {% else %}
+      <tr><td colspan="2" class="text-center">No data yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
